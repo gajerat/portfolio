@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tirth Gajera — Robotics Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --bg: #0f1117;
+  --card: #161b24;
+  --border: #252d3a;
+  --text: #e2e8f0;
+  --sub: #64748b;
+  --accent: #38bdf8;
+  --accent2: #f97316;
+  --green: #4ade80;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 60px;
+  background: rgba(15,17,23,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-name { font-weight: 600; font-size: 15px; color: var(--text); letter-spacing: -0.01em; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { font-size: 13px; font-weight: 400; color: var(--sub); text-decoration: none; transition: color .15s; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  font-size: 13px; font-weight: 500; color: var(--bg); background: var(--accent);
+  padding: 7px 16px; border-radius: 6px; text-decoration: none; transition: opacity .15s;
+}
+.nav-cta:hover { opacity: .85; }
+
+/* ── HERO ── */
+.hero {
+  max-width: 760px; margin: 0 auto;
+  padding: 80px 24px 64px;
+  text-align: center;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 500; color: var(--accent);
+  background: rgba(56,189,248,.1); border: 1px solid rgba(56,189,248,.2);
+  padding: 5px 14px; border-radius: 100px; margin-bottom: 28px; letter-spacing: .02em;
+}
+.hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.3)} }
+h1 {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 600; letter-spacing: -0.03em;
+  line-height: 1.08; margin-bottom: 20px;
+  color: #f8fafc;
+}
+h1 span { color: var(--accent); }
+.hero-sub {
+  font-size: 18px; color: var(--sub); font-weight: 300; line-height: 1.65;
+  max-width: 540px; margin: 0 auto 36px;
+}
+.hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  font-size: 14px; font-weight: 500; color: var(--bg); background: var(--text);
+  padding: 11px 24px; border-radius: 8px; text-decoration: none; transition: opacity .15s;
+}
+.btn-primary:hover { opacity: .85; }
+.btn-ghost {
+  font-size: 14px; font-weight: 400; color: var(--sub);
+  padding: 11px 24px; border-radius: 8px; text-decoration: none;
+  border: 1px solid var(--border); transition: all .15s;
+}
+.btn-ghost:hover { color: var(--text); border-color: #334155; }
+
+/* ── HERO PHOTO ── */
+.hero-photo-wrap {
+  max-width: 900px; margin: 0 auto 80px;
+  padding: 0 24px;
+  display: grid; grid-template-columns: 2fr 1fr; gap: 12px;
+}
+.hero-photo-wrap img {
+  width: 100%; display: block; border-radius: 12px;
+  border: 1px solid var(--border); object-fit: cover;
+}
+.hero-photo-right { display: flex; flex-direction: column; gap: 12px; }
+.hero-photo-right img { flex: 1; height: 0; min-height: 0; }
+
+/* ── SECTION ── */
+.section { padding: 64px 24px; }
+.section-inner { max-width: 900px; margin: 0 auto; }
+.section-label {
+  font-size: 11px; font-weight: 600; color: var(--accent);
+  letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px;
+}
+h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 600; letter-spacing: -0.02em;
+  color: #f8fafc; margin-bottom: 40px; line-height: 1.15;
+}
+.divider { height: 1px; background: var(--border); max-width: 900px; margin: 0 auto; }
+
+/* ── ABOUT ── */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.about-text p { font-size: 15px; color: #94a3b8; line-height: 1.8; margin-bottom: 16px; }
+.about-text a { color: var(--accent); text-decoration: none; }
+.about-text a:hover { text-decoration: underline; }
+.about-photo img { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; }
+.about-photo figcaption { font-size: 12px; color: var(--sub); margin-top: 8px; line-height: 1.5; }
+.stat-row { display: flex; gap: 32px; flex-wrap: wrap; margin-top: 28px; }
+.stat-item { }
+.stat-item .n { font-family: 'Inter', sans-serif; font-size: 28px; font-weight: 600; color: #f8fafc; letter-spacing: -.02em; }
+.stat-item .l { font-size: 12px; color: var(--sub); margin-top: 2px; }
+
+/* ── PROJECT CARDS ── */
+.projects-list { display: flex; flex-direction: column; gap: 80px; }
+
+.project {
+  display: grid; gap: 36px;
+}
+.project.media-top { grid-template-columns: 1fr; }
+.project.media-left { grid-template-columns: 1fr 1fr; align-items: start; }
+.project.media-right { grid-template-columns: 1fr 1fr; align-items: start; }
+.project.media-right .project-media { order: 2; }
+.project.media-right .project-text { order: 1; }
+
+.project-media-grid { display: grid; gap: 8px; }
+.project-media-grid.two-col { grid-template-columns: 1fr 1fr; }
+.project-media-grid.three-col { grid-template-columns: 1fr 1fr 1fr; }
+.project-media-grid video,
+.project-media-grid img,
+.project-media-grid iframe {
+  width: 100%; display: block; border-radius: 10px;
+  border: 1px solid var(--border); object-fit: cover;
+}
+.project-media-grid iframe { aspect-ratio: 16/9; background: #000; border: none; }
+.project-media-grid .span2 { grid-column: span 2; }
+.project-media-grid img.tall { height: 280px; }
+
+.project-text { }
+.proj-num { font-size: 11px; font-weight: 600; color: var(--sub); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; }
+.project-text h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 22px; font-weight: 600; letter-spacing: -.02em;
+  color: #f8fafc; margin-bottom: 16px; line-height: 1.25;
+}
+.why { font-size: 14px; font-weight: 500; color: var(--sub); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .08em; }
+.what { font-size: 15px; color: #94a3b8; line-height: 1.75; margin-bottom: 20px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+.tag {
+  font-size: 11px; font-weight: 500;
+  padding: 4px 10px; border-radius: 5px;
+  background: rgba(56,189,248,.08); color: var(--accent);
+  border: 1px solid rgba(56,189,248,.15); letter-spacing: .02em;
+}
+.tag.orange { background: rgba(249,115,22,.08); color: var(--accent2); border-color: rgba(249,115,22,.15); }
+.tag.green { background: rgba(74,222,128,.08); color: var(--green); border-color: rgba(74,222,128,.15); }
+.proj-links { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.proj-link {
+  font-size: 13px; font-weight: 500; color: var(--accent);
+  text-decoration: none; display: flex; align-items: center; gap: 5px;
+  transition: gap .15s;
+}
+.proj-link:hover { gap: 8px; }
+.private-note {
+  font-size: 12px; color: var(--sub); display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,.03); border: 1px solid var(--border);
+  padding: 6px 12px; border-radius: 6px; width: fit-content;
+}
+
+/* Media caption */
+.media-caption { font-size: 12px; color: var(--sub); margin-top: 8px; line-height: 1.5; text-align: center; }
+
+/* ── SKILLS ── */
+.skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 24px; }
+.skill-card h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 16px; letter-spacing: .01em; }
+.skill-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.skill-card ul li { font-size: 13px; color: var(--sub); display: flex; align-items: center; gap: 8px; }
+.skill-card ul li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+/* ── PRESS ── */
+.press-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+.press-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 20px; text-decoration: none; display: block; transition: border-color .15s;
+}
+.press-card:hover { border-color: #334155; }
+.press-src { font-size: 11px; font-weight: 600; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+.press-card h4 { font-size: 14px; color: var(--text); line-height: 1.4; margin-bottom: 6px; font-weight: 500; }
+.press-card p { font-size: 12px; color: var(--sub); line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border); padding: 32px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+footer p { font-size: 13px; color: var(--sub); }
+footer a { color: var(--accent); text-decoration: none; }
+footer .footer-links { display: flex; gap: 20px; }
+footer .footer-links a { font-size: 13px; color: var(--sub); text-decoration: none; transition: color .15s; }
+footer .footer-links a:hover { color: var(--text); }
+
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero-photo-wrap { grid-template-columns: 1fr; }
+  .hero-photo-right { flex-direction: row; }
+  .about-grid, .project.media-left, .project.media-right { grid-template-columns: 1fr; }
+  .project.media-right .project-media { order: 0; }
+  .project.media-right .project-text { order: 0; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .press-grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 12px; padding: 24px; }
+}
+@media (max-width: 500px) {
+  .skills-grid, .press-grid { grid-template-columns: 1fr; }
+  .project-media-grid.two-col, .project-media-grid.three-col { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-name">Tirth Gajera</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#press">Press</a></li>
+  </ul>
+  <a class="nav-cta" href="https://www.linkedin.com/in/tirthgajera/" target="_blank">Connect →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">
+    <span></span>
+    Robot Technologist · InDro Robotics · Ottawa
+  </div>
+  <h1>Hi, I'm<br><span>Tirth Gajera</span></h1>
+  <p class="hero-sub">
+    Electrical, software, and networking — across humanoid robots, UGV platforms, and embedded systems. Built, integrated, and tested hardware shipped to real clients.
+  </p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#work">See My Work</a>
+    <a class="btn-ghost" href="https://www.linkedin.com/in/tirthgajera/" target="_blank">LinkedIn ↗</a>
+    <a class="btn-ghost" href="https://indrorobotics.ca/from-india-to-area-x-o-the-long-journey-of-two-indro-technologists/" target="_blank">InDro Profile ↗</a>
+  </div>
+</div>
+
+<!-- HERO PHOTOS -->
+<div class="hero-photo-wrap">
+  <img src="https://indrorobotics.ca/wp-content/uploads/2025/09/DSCF4397-1080x675.jpg"
+       alt="Tirth Gajera with Chaac's Maxime Phaneuf at the landmine detection demo, Area X.O"
+       style="height:360px;">
+  <div class="hero-photo-right">
+    <img src="https://indrorobotics.ca/wp-content/uploads/2026/03/Image-8-1080x675.jpeg"
+         alt="InDro VR Humanoid at MWC26" style="height:174px;">
+    <img src="https://indrorobotics.ca/wp-content/uploads/2024/09/shared-image-6-1080x675.jpeg"
+         alt="Tirth Gajera completing ROSIE build" style="height:174px;">
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section" id="about">
+  <div class="section-inner">
+    <div class="section-label">About</div>
+    <h2>Building robots<br>that ship.</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Robot Technologist at <a href="https://indrorobotics.ca" target="_blank">InDro Robotics</a>, Ottawa. I work across the electrical, software, and networking layers of robot systems — from hardware enclosure design, relay circuits, and embedded Jetson compute to ROS2 firmware, WebSocket infrastructure, and L2 network configuration. I've built, assembled, debugged, and shipped humanoid robots, UGVs, and manipulator platforms to real clients.
+        </p>
+        <p>
+          Most work is in private repos. InDro's blog names and photographs me across multiple projects; public contributions live on <a href="https://github.com/indro-robotics" target="_blank">InDro's GitHub</a>.
+        </p>
+        <div class="stat-row">
+          <div class="stat-item"><div class="n">100+</div><div class="l">Robots deployed globally</div></div>
+          <div class="stat-item"><div class="n">4+</div><div class="l">Humanoid platforms integrated</div></div>
+          <div class="stat-item"><div class="n">6+</div><div class="l">ROS2 drivers shipped</div></div>
+        </div>
+      </div>
+      <figure class="about-photo">
+        <img loading="lazy" src="https://indrorobotics.ca/wp-content/uploads/2025/09/DSCF4439-scaled.jpg"
+             alt="Sentinel UGV autonomously navigating to detected landmine location, Area X.O Ottawa">
+        <figcaption>Sentinel UGV navigating autonomously to detected targets at Area X.O, Ottawa. Part of the Chaac/DoD landmine detection system Tirth integrated. Photo: InDro Robotics, 2025.</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WORK -->
+<div class="section" id="work">
+  <div class="section-inner">
+    <div class="section-label">Work</div>
+    <h2>Selected projects.</h2>
+
+    <div class="projects-list">
+
+<!-- 7. INDRO COMMANDER HARDWARE -->
+      <div class="project media-left">
+        <div class="project-media">
+          <div class="project-media-grid" style="grid-template-columns:1fr;">
+            <img loading="lazy" src="https://indrorobotics.ca/wp-content/uploads/2023/04/InDro-Commander-1080x675.png"
+                 alt="InDro Commander hardware unit" style="border-radius:10px;border:1px solid var(--border);background:#0c1018;">
+          </div>
+          <p class="media-caption">InDro Commander — platform-agnostic robot brain box. Tirth designed the hardware iteration from v1 to the Commander Slim. 30+ units deployed globally. Photo: InDro Robotics.</p>
+        </div>
+        <div class="project-text">
+          <div class="proj-num">01 — Hardware Design</div>
+          <h3>InDro Commander — v1 to Commander Slim</h3>
+          <p class="what">Designed and iterated InDro Commander hardware from v1 to the Commander Slim — enclosure design, component layout, and thermal management for a compact form factor mounting cleanly on a wider range of UGV platforms. Integration involved iterative hardware testing — validating component fit, thermal behaviour under load, and electrical connections before each production run. <strong>30+ units deployed</strong> to clients globally.</p>
+          <div class="tags">
+            <span class="tag">Hardware Design</span>
+            <span class="tag">Jetson Orin</span>
+            <span class="tag">ROS2</span>
+            <span class="tag">IP54 Enclosure</span>
+            <span class="tag orange">Hardware Testing</span>
+            <span class="tag green">30+ Units</span>
+            <span class="tag">Thermal Management</span>
+          </div>
+          <div class="proj-links">
+            <a class="proj-link" href="https://indrorobotics.ca/commander/" target="_blank">InDro Commander →</a>
+            <span class="private-note">🔒 Proprietary design</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+<!-- 1. G1 HUMANOID VR -->
+      <div class="project media-top">
+        <div class="project-media-grid two-col">
+          <img loading="lazy" src="https://indrorobotics.ca/wp-content/uploads/2026/03/Image-8-1080x675.jpeg"
+               alt="InDro VR humanoid at Mobile World Congress 2026 Barcelona" class="tall" style="height:320px;">
+          <iframe src="https://www.youtube.com/embed/ZupeRtixmB4"
+                  title="Meet the Unitree Humanoids — InDro Robotics"
+                  frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="media-caption">Left: InDro's VR humanoid at MWC26 in Barcelona, presented alongside Ericsson's private 5G network. Right: Unitree humanoid platforms Tirth works with. Photos/video: InDro Robotics.</p>
+        <div class="project-text">
+          <div class="proj-num">02 — Humanoid Teleoperation</div>
+          <h3>G1 Humanoid — VR Teleoperation via Meta Quest</h3>
+          <p class="what">Built the streaming and WebSocket backend for Meta Quest VR teleoperation of a Unitree G1 — under 100ms latency over 5G or WiFi. Operator movements are captured as training data for future RL. Demonstrated at <strong>MWC26 in Barcelona</strong> alongside Ericsson; shipped to a client in hazardous environments. Also involved in physical setup and network configuration of the G1 system — validating connections and running hardware checks before each demo session.</p>
+          <div class="tags">
+            <span class="tag">ROS2</span>
+            <span class="tag">WebSocket</span>
+            <span class="tag">WebRTC</span>
+            <span class="tag">Unitree G1</span>
+            <span class="tag">Meta Quest</span>
+            <span class="tag orange">Humanoid</span>
+          </div>
+          <div class="proj-links">
+            <a class="proj-link" href="https://indrorobotics.ca/indro-controller-cortex-and-vr-humanoid-push-the-envelope/" target="_blank">InDro blog post →</a>
+            <a class="proj-link" href="https://indrorobotics.ca/indros-vr-humanoid-draws-crowds-at-mwc26/" target="_blank">MWC26 coverage →</a>
+            <span class="private-note">🔒 Proprietary codebase</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+<!-- 2. ROSIE -->
+      <div class="project media-left">
+        <div class="project-media">
+          <div class="project-media-grid" style="grid-template-columns:1fr;">
+            <iframe src="https://www.youtube.com/embed/bKnLZSEpfnI"
+                    title="Meet Rosie — InDro Robotics"
+                    frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <img loading="lazy" src="https://indrorobotics.ca/wp-content/uploads/2024/09/shared-image-6-1080x675.jpeg"
+                 alt="Tirth Gajera completing ROSIE dual-arm robot build" style="border-radius:10px;border:1px solid var(--border);">
+          </div>
+          <p class="media-caption">Video: ROSIE introduction. Below: Tirth putting the finishing touches on ROSIE before delivery to Polytechnique Montréal. Photo: InDro Robotics, 2023.</p>
+        </div>
+        <div class="project-text">
+          <div class="proj-num">03 — Mobile Manipulation</div>
+          <h3>ROSIE — Dual-Arm Robot for Polytechnique Montréal</h3>
+          <p class="what">Full hardware assembly of the AgileX Tracer platform, Kinova arm drivers, MoveIt2 motion planning, and Nav2 indoor navigation. Delivered to <strong>Polytechnique Montréal's I-CPS Industry 4.0 lab</strong>. InDro's blog names and photographs me completing the build.</p>
+          <div class="tags">
+            <span class="tag">ROS2</span>
+            <span class="tag">Nav2</span>
+            <span class="tag">MoveIt2</span>
+            <span class="tag">Kinova Arms</span>
+            <span class="tag">AgileX Tracer</span>
+            <span class="tag orange">Manipulation</span>
+          </div>
+          <div class="proj-links">
+            <a class="proj-link" href="https://indrorobotics.ca/dual-manipulator-rosie-the-robot-used-for-industry-4-0-research/" target="_blank">Case study →</a>
+            <span class="private-note">🔒 Proprietary codebase</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+<!-- 5. UNITREE DRIVERS -->
+      <div class="project media-top">
+        <div class="project-media-grid two-col">
+          <img loading="lazy" src="https://indrorobotics.ca/wp-content/uploads/2023/06/Untitled-2.png"
+               alt="Unitree quadruped robot render" style="height:240px;background:#0c1018;border-radius:10px;border:1px solid var(--border);">
+          <iframe src="https://www.youtube.com/embed/G-DkD_-nlEo"
+                  title="The Unitree GO-1 — InDro Robotics"
+                  frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="media-caption">Unitree quadruped platform. Tirth developed ROS2 drivers for GO2, B1, B2, and G1 — all now part of InDro's production deployment stack. Video: InDro Robotics.</p>
+        <div class="project-text">
+          <div class="proj-num">04 — Driver Development</div>
+          <h3>Unitree Platform ROS2 Drivers — GO2, B1, B2, G1</h3>
+          <p class="what">Production ROS2 drivers for GO2, B1, B2, and G1 — exposing joint state, odometry, and <strong>IMU sensor topics</strong> over ROS2 Humble; integrates with Nav2 and InDro Controller. Debugging required tracing issues across the Unitree SDK, ROS2 interface, and sensor data layers — identifying faults at the protocol, firmware, or software level. Standard stack on every InDro Unitree unit shipped globally.</p>
+          <div class="tags">
+            <span class="tag">ROS2 Humble</span>
+            <span class="tag">CAN Bus</span>
+            <span class="tag">Unitree SDK</span>
+            <span class="tag">Nav2</span>
+            <span class="tag orange">Quadruped</span>
+            <span class="tag green">Production</span>
+            <span class="tag">IMU / Sensor Data</span>
+          </div>
+          <div class="proj-links">
+            <a class="proj-link" href="https://github.com/indro-robotics" target="_blank">InDro public repos →</a>
+            <span class="private-note">🔒 Core drivers proprietary</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+<!-- 6. JETSON / DEPLOYMENT -->
+      <div class="project media-right">
+        <div class="project-text">
+          <div class="proj-num">05 — Embedded Systems / Deployment</div>
+          <h3>Jetson Flash Automation & Docker Architecture</h3>
+          <p class="what">Bash scripts for unattended Jetson Orin flashing and full ROS2 stack install in a single run. Cut setup time from ~8 hrs to ~2 hrs per robot — used on every InDro unit shipped since. Bringing up a new robot also involves diagnosing boot failures, missing device drivers, and sensor connection faults — the automation eliminates one class of setup errors, reducing the debugging surface before field deployment. Also designed the <strong>Docker architecture</strong> that all ROS2 services and sensor stacks run inside — each service containerised for clean isolation, repeatable deploys, and easy updates across the fleet.</p>
+          <div class="tags">
+            <span class="tag">Bash</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Jetson Orin NX</span>
+            <span class="tag">Ubuntu 22.04</span>
+            <span class="tag">ROS2</span>
+            <span class="tag orange">DevOps</span>
+          </div>
+        </div>
+        <div class="project-media">
+          <div class="project-media-grid" style="grid-template-columns:1fr;">
+            <iframe src="https://www.youtube.com/embed/bKnLZSEpfnI"
+                    title="InDro Robotics ROSIE — a robot Tirth helped deploy"
+                    frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <p class="media-caption">Every InDro robot Tirth flashed and deployed — including ROSIE — went through the Jetson automation pipeline he built, cutting setup time by 75%.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+<!-- 4. INDRO CONTROLLER -->
+      <div class="project media-left">
+        <div class="project-media">
+          <div class="project-media-grid" style="grid-template-columns:1fr;">
+            <img loading="lazy" src="https://indrorobotics.ca/wp-content/uploads/2025/09/DSCF4439-scaled.jpg"
+                 alt="Sentinel UGV running autonomous mission via InDro Controller" style="border-radius:10px;border:1px solid var(--border);">
+          </div>
+          <p class="media-caption">Sentinel running an autonomous InDro Controller mission at a real-world deployment. Tirth built backend ROS2 services and the HTTPS tunnel solution scaling this to 100+ robots. Photo: InDro Robotics.</p>
+        </div>
+        <div class="project-text">
+          <div class="proj-num">06 — Fleet Infrastructure</div>
+          <h3>InDro Controller — Backend for 100+ Robot Fleet</h3>
+          <p class="what">Contributed ROS2 backend services to InDro Controller, then engineered an HTTPS tunnel solution so enterprise clients behind strict firewalls could reach their robots — no VPN required. Now running on <strong>100+ deployed robots</strong> globally.</p>
+          <div class="tags">
+            <span class="tag">ROS2</span>
+            <span class="tag">WebSocket</span>
+            <span class="tag">Networking</span>
+            <span class="tag">HTTPS Tunneling</span>
+            <span class="tag">Jetson Orin</span>
+            <span class="tag green">100+ Units</span>
+          </div>
+          <div class="proj-links">
+            <a class="proj-link" href="https://indrorobotics.ca/new-indro-controller-a-simple-solution-to-complex-robotics-missions/" target="_blank">InDro Controller →</a>
+            <span class="private-note">🔒 Proprietary codebase</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+<!-- 3. CHAAC -->
+      <div class="project media-right">
+        <div class="project-text">
+          <div class="proj-num">07 — Autonomous Systems / Defence</div>
+          <h3>Chaac × InDro — Landmine Detection for Canada's DoD</h3>
+          <p class="what">Operated an RTK ROS2 drone for autonomous survey; programmed the Sentinel UGV's Nav2 stack to navigate to flagged mine locations. Fully automated pipeline from aerial survey to ground confirmation — delivered to <strong>Canada's Department of National Defence</strong>. 80–90% detection accuracy.</p>
+          <div class="tags">
+            <span class="tag">ROS2</span>
+            <span class="tag">Nav2</span>
+            <span class="tag">RTK Drone</span>
+            <span class="tag">Photogrammetry</span>
+            <span class="tag">GPS Waypoints</span>
+            <span class="tag orange">Defence</span>
+            <span class="tag green">Shipped</span>
+          </div>
+          <div class="proj-links">
+            <a class="proj-link" href="https://indrorobotics.ca/indro-partners-with-montreals-chaac-on-landmine-detection-project/" target="_blank">Full blog post →</a>
+            <span class="private-note">🔒 Proprietary codebase</span>
+          </div>
+        </div>
+        <div class="project-media">
+          <div class="project-media-grid" style="grid-template-columns:1fr;">
+            <img loading="lazy" src="https://indrorobotics.ca/wp-content/uploads/2025/09/DSCF4401-scaled.jpg"
+                 alt="InDro RTK drone capturing terrain for landmine detection at Area X.O" style="border-radius:10px;border:1px solid var(--border);">
+            <img loading="lazy" src="https://indrorobotics.ca/wp-content/uploads/2025/09/DSCF4368-scaled.jpg"
+                 alt="Replica PFM-1 landmines used in the Chaac detection demo" style="border-radius:10px;border:1px solid var(--border);">
+          </div>
+          <p class="media-caption">Top: InDro RTK drone over Area X.O during the mine detection survey. Bottom: Replica PFM-1s used in testing. Photos: InDro Robotics, 2025.</p>
+        </div>
+      </div>
+
+
+
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<div class="section" id="skills">
+  <div class="section-inner">
+    <div class="section-label">Skills</div>
+    <h2>Technical toolkit.</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4>⚡ Electrical & Embedded</h4>
+        <ul>
+          <li>Relay & logic circuits</li>
+          <li>Hardware enclosure design & thermal mgmt</li>
+          <li>NVIDIA Jetson Orin NX (embedded Linux)</li>
+          <li>IMU / LiDAR / depth camera integration</li>
+          <li>OpenWRT firmware configuration</li>
+          <li>L2 network management</li>
+          <li>CAN Bus protocol (AgileX UGV platforms)</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h4>🤖 Robotics & ROS2</h4>
+        <ul>
+          <li>ROS2 Humble / Foxy</li>
+          <li>Nav2 — SLAM + GPS autonomy</li>
+          <li>MoveIt2 — arm motion planning</li>
+          <li>RViz / Gazebo simulation</li>
+          <li>CycloneDDS / DDS tuning</li>
+          <li>Custom driver development</li>
+          <li>Action servers / lifecycle nodes</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h4>💻 Software & Systems</h4>
+        <ul>
+          <li>Python · C++ · Bash</li>
+          <li>WebSocket · WebRTC streaming</li>
+          <li>HTTPS tunnel infrastructure</li>
+          <li>L2 network management</li>
+          <li>OpenWRT firmware</li>
+          <li>Docker · Linux (Ubuntu 20/22)</li>
+          <li>Git · GitHub</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PRESS -->
+<div class="section" id="press">
+  <div class="section-inner">
+    <div class="section-label">Press</div>
+    <h2>Public record.</h2>
+    <div class="press-grid">
+      <a class="press-card" href="https://indrorobotics.ca/from-india-to-area-x-o-the-long-journey-of-two-indro-technologists/" target="_blank">
+        <div class="press-src">InDro Robotics · Sep 2024</div>
+        <h4>From India to Area X.O</h4>
+        <p>Full profile of Tirth Gajera — his journey from Gujarat to InDro's Area X.O and the robotics work he's done there.</p>
+      </a>
+      <a class="press-card" href="https://indrorobotics.ca/dual-manipulator-rosie-the-robot-used-for-industry-4-0-research/" target="_blank">
+        <div class="press-src">InDro Robotics · 2023</div>
+        <h4>ROSIE — Industry 4.0 Dual-Arm Robot</h4>
+        <p>"Technologist Tirth Gajera puts the finishing touches on Rosie" — named and pictured in InDro's Polytechnique Montréal coverage.</p>
+      </a>
+      <a class="press-card" href="https://indrorobotics.ca/indro-partners-with-montreals-chaac-on-landmine-detection-project/" target="_blank">
+        <div class="press-src">InDro Robotics · Sep 2025</div>
+        <h4>Chaac × InDro — DoD Landmine Detection</h4>
+        <p>Pictured alongside Chaac's Head of R&D: "InDro Technologist Tirth Gajera, overseeing a demo" at Area X.O.</p>
+      </a>
+      <a class="press-card" href="https://indrorobotics.ca/indro-controller-cortex-and-vr-humanoid-push-the-envelope/" target="_blank">
+        <div class="press-src">InDro Robotics · Mar 2026</div>
+        <h4>VR Humanoid at MWC26</h4>
+        <p>Coverage of the humanoid system InDro's Area X.O engineering team built and showcased in Barcelona alongside Ericsson.</p>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Tirth Gajera · Robot Technologist · <a href="https://indrorobotics.ca" target="_blank">InDro Robotics</a></p>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/tirthgajera/" target="_blank">LinkedIn</a>
+    <a href="https://github.com/indro-robotics" target="_blank">GitHub</a>
+    <a href="https://indrorobotics.ca/from-india-to-area-x-o-the-long-journey-of-two-indro-technologists/" target="_blank">InDro Profile</a>
+  </div>
+</footer>
+
+</body>
+</html>
